@@ -1,0 +1,22 @@
+{
+  "name": "netzual-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contenedor Android (Capacitor) de Netzual — carga la app en vivo desde netzual.online",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "copy": "cap copy android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "sharp": "^0.35.3"
+  }
+}
