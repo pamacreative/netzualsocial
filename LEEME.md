@@ -9,7 +9,36 @@ así cada cambio que despliegues en la web aparece en el APK sin recompilar.
 
 ---
 
-## 1) Requisitos (una sola vez)
+## ⭐ ¿Sin Android Studio? Sí. Tres formas (de más fácil a más control)
+
+### Opción A — Instalar YA en el teléfono (0 tiendas, 0 compilar)
+Netzual ya es una **PWA**. En el teléfono abre **netzual.online** en Chrome →
+menú ⋮ → **“Instalar app” / “Agregar a pantalla de inicio”**. Queda un icono de
+Netzual y abre en pantalla completa como una app. Para compartirla: manda el link.
+*(Es lo más rápido para “compartir la app” hoy mismo.)*
+
+### Opción B — Play Store con PWABuilder (en el navegador, sin instalar nada)  ← recomendada
+1. Entra a **https://www.pwabuilder.com** y pega **https://netzual.online**.
+2. Pulsa **Package for stores → Android**. Genera un paquete **listo para Play**
+   (TWA, ya firmado con la llave que te da; guarda esa llave).
+3. Descarga el `.aab`, súbelo a **Play Console** (cuenta dev ~$25 única vez).
+No necesitas Android Studio ni compilar nada localmente.
+
+### Opción C — Compilar el APK en la nube con GitHub Actions (este proyecto)
+Ya incluye el workflow `.github/workflows/build-apk.yml`.
+1. Sube esta carpeta a un repo de GitHub (`git remote add origin ... && git push`).
+2. En la pestaña **Actions** verás “Compilar APK de Netzual”. Con cada push compila
+   solo y deja el **app-debug.apk** en *Artifacts* para descargar e instalar/compartir.
+3. Para el `.aab` firmado de Play Store: añade los Secrets (KEYSTORE_BASE64, etc.,
+   ver el workflow) y ejecútalo con **Run workflow**.
+Todo pasa en los servidores de GitHub; tu PC no compila nada.
+
+> **Nota importante**: las opciones B y C envuelven **netzual.online en vivo**. Cualquier
+> cambio que despliegues en la web aparece en la app sin recompilar.
+
+---
+
+## 1) Requisitos para compilar en TU PC (opcional — solo si NO usas A/B/C)
 Instala en tu PC:
 - **Android Studio** (incluye el SDK de Android y Gradle): https://developer.android.com/studio
 - **JDK 17** (Android Studio ya trae uno; si compilas por consola, usa el suyo).
